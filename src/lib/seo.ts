@@ -131,12 +131,19 @@ export function productJsonLd(product: Product, businessName: string) {
     ...(product.specifications ?? []),
   ].map(({ name, value }) => ({ '@type': 'PropertyValue', name, value }));
 
+  // Google's product rich results expect an availability and condition on the offer, and
+  // warn when priceValidUntil is missing. Default to in-stock, new, valid ~1 year out.
+  const priceValidUntil = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description || `${product.name}, ${product.size}.`,
     ...(imageUrls.length ? { image: imageUrls } : {}),
+    brand: { '@type': 'Brand', name: businessName },
     category: product.kind,
     additionalProperty,
     ...(product.price !== null
@@ -145,6 +152,9 @@ export function productJsonLd(product: Product, businessName: string) {
             '@type': 'Offer',
             priceCurrency: 'NGN',
             price: product.price,
+            priceValidUntil,
+            availability: 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
             url: `${SITE_URL}/shop/${encodeURIComponent(product.id)}`,
             seller: { '@type': 'Organization', name: businessName, url: SITE_URL },
           },
