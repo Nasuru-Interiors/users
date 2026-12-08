@@ -51,6 +51,7 @@ export default function Footer({ settings }: { settings?: Partial<SiteSettings> 
           <ul className="space-y-2.5 text-sm text-white/75">
             <li><Link href="/articles" className="transition-colors hover:text-white">Price Guides &amp; Decor Articles</Link></li>
             <li><Link href="/about" className="transition-colors hover:text-white">About Nasuru Interiors</Link></li>
+            <li><Link href="/return-policy" className="transition-colors hover:text-white">Return &amp; Refund Policy</Link></li>
           </ul>
         </div>
 
