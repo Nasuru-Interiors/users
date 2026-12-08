@@ -36,7 +36,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
         <div className="p-6">
           <div className="mb-3 flex items-center gap-2 text-xs font-medium text-brand-muted">
             <span>{formatDate(article.published_at)}</span>
-            <span className="text-brand-gold">•</span>
+            <span className="text-brand-gold-deep">•</span>
             <span>{article.reading_minutes} min read</span>
           </div>
           <h3 className="font-serif text-xl font-semibold leading-snug text-brand-ink transition-colors group-hover:text-brand-primary">

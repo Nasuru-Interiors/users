@@ -25,6 +25,9 @@ const config: Config = {
           primary: 'rgb(var(--brand-primary) / <alpha-value>)',
           deep: 'rgb(var(--brand-deep) / <alpha-value>)',
           gold: 'rgb(var(--brand-gold) / <alpha-value>)',
+          // Deeper gold for gold text/icons on LIGHT backgrounds: bright brand gold
+          // is only ~2.4:1 there (fails WCAG AA). This is ~5:1. Matches the eyebrow.
+          'gold-deep': '#86680e',
           bg: 'rgb(var(--brand-bg) / <alpha-value>)',
           ink: 'rgb(var(--brand-ink) / <alpha-value>)',
           secondary: 'rgb(var(--brand-secondary) / <alpha-value>)',

@@ -14,7 +14,7 @@ export default function Faq() {
             {/* CSS "+" instead of an SVG icon per question: same look, far less markup. */}
             <span
               aria-hidden="true"
-              className="shrink-0 font-sans text-3xl font-light leading-none text-brand-gold transition-transform duration-300 before:content-['+'] group-open:rotate-45"
+              className="shrink-0 font-sans text-3xl font-light leading-none text-brand-gold-deep transition-transform duration-300 before:content-['+'] group-open:rotate-45"
             />
           </summary>
           <p className="pb-5 leading-relaxed text-brand-muted">{item.a}</p>
