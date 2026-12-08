@@ -33,6 +33,9 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
+  // Tree-shake per-icon so only the lucide icons actually used ship to the
+  // client, trimming unused JavaScript and main-thread parse/compile (TBT).
+  experimental: { optimizePackageImports: ['lucide-react'] },
   images: {
     // Optimize via Cloudinary's CDN instead of Vercel's image pipeline.
     loader: 'custom',

@@ -73,19 +73,21 @@ export default function Header({ settings }: { settings: SiteSettings }) {
           )}
         </Link>
 
-        <nav className="hidden items-center gap-9 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-9 md:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
               className={`group relative text-sm font-semibold transition-colors ${
                 solid ? 'text-brand-ink hover:text-brand-primary' : 'text-white/90 hover:text-white'
               }`}
             >
               {item.label}
               <span
-                className={`absolute -bottom-1.5 left-0 h-0.5 bg-brand-gold transition-all duration-300 ${
-                  isActive(item.href) ? 'w-full' : 'w-0 group-hover:w-full'
+                aria-hidden="true"
+                className={`absolute -bottom-1.5 left-0 h-0.5 w-full origin-left bg-brand-gold transition-transform duration-300 ${
+                  isActive(item.href) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                 }`}
               />
             </Link>
@@ -98,6 +100,7 @@ export default function Header({ settings }: { settings: SiteSettings }) {
         <button
           aria-label="Toggle menu"
           aria-expanded={open}
+          aria-controls="mobile-nav"
           className="md:hidden"
           onClick={() => setOpen((v) => !v)}
         >
@@ -110,11 +113,12 @@ export default function Header({ settings }: { settings: SiteSettings }) {
       </div>
 
       {open && (
-        <nav className="flex flex-col gap-1 border-t border-brand-ink/10 bg-brand-bg px-5 py-3 md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="flex flex-col gap-1 border-t border-brand-ink/10 bg-brand-bg px-5 py-3 md:hidden">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
               className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${
                 isActive(item.href)
                   ? 'bg-brand-primary/10 text-brand-primary'

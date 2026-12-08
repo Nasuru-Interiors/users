@@ -28,7 +28,10 @@ export default function ReadingProgress() {
 
   return (
     <div className="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent">
-      <div className="h-full bg-brand-gold transition-[width] duration-150" style={{ width: `${progress}%` }} />
+      <div
+        className="h-full w-full origin-left bg-brand-gold transition-transform duration-150"
+        style={{ transform: `scaleX(${Math.min(Math.max(progress, 0), 100) / 100})` }}
+      />
     </div>
   );
 }
