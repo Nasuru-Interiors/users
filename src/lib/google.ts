@@ -5,8 +5,8 @@
 
 export const GOOGLE_PROFILE = {
   rating: 5.0,
-  reviewCount: 5,
-  checkedOn: '23 October 2026',
+  reviewCount: 27,
+  checkedOn: '20 December 2026',
   /** Opens the listing on Google Maps. */
   mapsUrl: 'https://maps.google.com/?cid=7685319039278750006',
   /** Opens the listing straight on its Reviews tab, where "Write a review" sits. */
