@@ -26,8 +26,43 @@ export const OPENING_HOURS = {
   label: 'Monday to Saturday, 8am to 6pm. Closed on Sunday.',
 };
 
-/** Selected Google reviews, quoted as written (emoji removed). Surname shortened to an initial. */
+/** Selected Google reviews, quoted as written (emoji removed). Surname shortened to an initial. Newest first. */
 export const GOOGLE_REVIEWS: { author: string; text: string; when: string }[] = [
+  {
+    author: 'Oluwatosin A.',
+    text: "I had a really lovely experience with Nasuru Interiors. Fast service, warm reception and exceptional customer service. I'm definitely impressed. Keep it up!",
+    when: 'December 2026',
+  },
+  {
+    author: 'Evans O.',
+    text: "I got my interior materials from Nasuru Interiors and everything went smoothly. Good prices, quality products and friendly service. I'll definitely shop with them again!",
+    when: 'December 2026',
+  },
+  {
+    author: 'Desmond E.',
+    text: 'Great experience with Nasuru Interiors! Good quality products, reasonable prices and excellent customer service.',
+    when: 'December 2026',
+  },
+  {
+    author: 'Afolabi O.',
+    text: 'This was my first time buying from Nasuru Interiors, and the experience was encouraging. Their team was helpful, and I was satisfied with my purchase.',
+    when: 'November 2026',
+  },
+  {
+    author: 'Eghosa E.',
+    text: 'I purchased some materials for my home renovation and I am pleased with the outcome.',
+    when: 'November 2026',
+  },
+  {
+    author: 'Olorogun P.',
+    text: 'I got fluted wall panels for my interior project and I love the appearance.',
+    when: 'November 2026',
+  },
+  {
+    author: "D'Emmanuel A.",
+    text: 'His services are top notch. I recommend their products and services.',
+    when: 'November 2026',
+  },
   {
     author: 'Akachukwu K.',
     text: 'Exceptional service, attention to details and patient with my imagination and in the end satisfactory.',
@@ -40,7 +75,17 @@ export const GOOGLE_REVIEWS: { author: string; text: string; when: string }[] = 
   },
   {
     author: 'Chibuzo M.',
-    text: "Supplied this and I really love it. I'll post the finishing later. Thumbs up to the team at Nasuru",
+    text: "Supplied this and I really love it. I'll post the finishing later. Thumbs up to the team at Nasuru.",
+    when: 'October 2026',
+  },
+  {
+    author: 'Benedicta O.',
+    text: 'I bought UV marble sheets from them and the goods were delivered without me even going to their office. I recommend Nasuru Interiors and I trust them.',
+    when: 'October 2026',
+  },
+  {
+    author: 'Ogbodo M.',
+    text: 'I bought marble sheets from Nasuru Interiors and they delivered on time.',
     when: 'October 2026',
   },
 ];
