@@ -16,7 +16,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
     <article className="group relative overflow-hidden rounded-2xl border border-brand-ink/8 bg-white shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card">
       {/* Only the title is the link (short, descriptive anchor text for SEO); its ::after stretches over the card so the whole card stays clickable. */}
       <div>
-        <div className="relative h-52 w-full overflow-hidden bg-brand-bg">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand-bg">
           {article.cover_image_url ? (
             <Image
               src={article.cover_image_url}
