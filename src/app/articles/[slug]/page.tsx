@@ -76,21 +76,8 @@ export default async function ArticlePage({ params }: { params: { slug: string }
         ])}
       />
 
-      {/* Hero / cover */}
-      <header className="relative bg-brand-deep pb-14 pt-36 text-white">
-        {article.cover_image_url && (
-          <>
-            <Image
-              src={article.cover_image_url}
-              alt={article.title}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover opacity-30"
-            />
-            <div className="absolute inset-0 bg-black/40" />
-          </>
-        )}
+      {/* Title band. The cover sits below it, at full brightness with no overlay. */}
+      <header className={`relative bg-brand-deep pt-36 text-white ${article.cover_image_url ? 'pb-24' : 'pb-14'}`}>
         <div className="relative mx-auto max-w-3xl px-5">
           <Link href="/articles" className="text-sm font-semibold text-brand-gold transition-colors hover:text-white">
             ← Back to articles
@@ -107,6 +94,21 @@ export default async function ArticlePage({ params }: { params: { slug: string }
           </div>
         </div>
       </header>
+
+      {article.cover_image_url && (
+        <div className="relative mx-auto -mt-14 max-w-5xl px-5">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-brand-bg shadow-card">
+            <Image
+              src={article.cover_image_url}
+              alt={article.title}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      )}
 
       <div
         className="prose-article mx-auto max-w-3xl px-5 py-12"
