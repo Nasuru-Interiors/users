@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Plus, Trash2 } from 'lucide-react';
 import { describeProduct, UNIT_TO_M, type Product, type ProductKind, type Unit } from '@/lib/products';
 import { calculateCoverage } from '@/lib/coverage';
+import WallDiagram, { type DrawnWall } from '@/components/WallDiagram';
 
 type Row = { id: number; width: string; height: string };
 type OpeningRow = Row & { count: string };
@@ -108,6 +109,11 @@ export default function SurfaceCalculator({
     [walls, openings, k, item.width, item.length, item.kind, waste],
   );
 
+  // Walls with both sides entered, drawn to scale in the visitor's chosen unit.
+  const drawnWalls: DrawnWall[] = walls
+    .map((w, i) => ({ id: w.id, label: i + 1, w: num(w.width), h: num(w.height) }))
+    .filter((w) => w.w > 0 && w.h > 0);
+
   const changeUnit = (to: Unit) => {
     setWalls((ws) => ws.map((w) => ({ ...w, width: convert(w.width, unit, to), height: convert(w.height, unit, to) })));
     setOpenings((os) =>
@@ -145,6 +151,7 @@ export default function SurfaceCalculator({
   const waHref = whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(waText)}` : null;
 
   return (
+    <div className="space-y-6 lg:space-y-8">
     <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-8">
       {/* Inputs */}
       <div className="order-last space-y-7 border border-brand-ink/8 bg-white p-5 shadow-soft sm:p-8 lg:order-first">
@@ -473,6 +480,17 @@ export default function SurfaceCalculator({
           </p>
         )}
       </div>
+    </div>
+
+      {drawnWalls.length > 0 && (
+        <div className="border border-brand-ink/8 bg-white p-5 shadow-soft sm:p-8">
+          <h3 className="text-sm font-semibold text-brand-ink">Your walls to scale</h3>
+          <p className="mb-6 mt-1 text-xs leading-relaxed text-brand-muted">
+            Each wall drawn in proportion, with your measurements on every side.
+          </p>
+          <WallDiagram walls={drawnWalls} unit={unit} />
+        </div>
+      )}
     </div>
   );
 }
