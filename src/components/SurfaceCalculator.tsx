@@ -151,7 +151,6 @@ export default function SurfaceCalculator({
   const waHref = whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(waText)}` : null;
 
   return (
-    <div className="space-y-6 lg:space-y-8">
     <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-8">
       {/* Inputs */}
       <div className="order-last space-y-7 border border-brand-ink/8 bg-white p-5 shadow-soft sm:p-8 lg:order-first">
@@ -400,8 +399,17 @@ export default function SurfaceCalculator({
         </fieldset>
       </div>
 
-      {/* Result */}
-      <div className="order-first lg:sticky lg:top-24 lg:order-last lg:self-start">
+      {/* Visualization + result, beside the form */}
+      <div className="order-first space-y-6 lg:sticky lg:top-24 lg:order-last lg:self-start">
+        {drawnWalls.length > 0 && (
+          <div className="border border-brand-ink/8 bg-white p-5 shadow-soft">
+            <h3 className="text-sm font-semibold text-brand-ink">Your walls to scale</h3>
+            <p className="mb-5 mt-1 text-xs leading-relaxed text-brand-muted">
+              Each wall drawn in proportion, with your measurements on every side.
+            </p>
+            <WallDiagram walls={drawnWalls} unit={unit} />
+          </div>
+        )}
         <div className="bg-brand-deep p-6 text-white shadow-card sm:p-8" aria-live="polite">
           <p className="text-xs font-bold uppercase tracking-wider2 text-brand-gold">You need</p>
           {ready ? (
@@ -480,17 +488,6 @@ export default function SurfaceCalculator({
           </p>
         )}
       </div>
-    </div>
-
-      {drawnWalls.length > 0 && (
-        <div className="border border-brand-ink/8 bg-white p-5 shadow-soft sm:p-8">
-          <h3 className="text-sm font-semibold text-brand-ink">Your walls to scale</h3>
-          <p className="mb-6 mt-1 text-xs leading-relaxed text-brand-muted">
-            Each wall drawn in proportion, with your measurements on every side.
-          </p>
-          <WallDiagram walls={drawnWalls} unit={unit} />
-        </div>
-      )}
     </div>
   );
 }

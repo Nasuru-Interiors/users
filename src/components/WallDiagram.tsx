@@ -37,6 +37,7 @@ export default function WallDiagram({ walls, unit }: { walls: DrawnWall[]; unit:
         const y0 = PAD;
         const wLabel = `${fmtDim(wall.w)} ${unit}`;
         const hLabel = `${fmtDim(wall.h)} ${unit}`;
+        const gradId = `wall-grad-${wall.id}`;
 
         return (
           <figure key={wall.id} className="m-0 flex flex-col items-center">
@@ -49,15 +50,38 @@ export default function WallDiagram({ walls, unit }: { walls: DrawnWall[]; unit:
               className="h-auto max-w-full"
               style={{ overflow: 'visible' }}
             >
+              {/* Shaded fill: a top-to-bottom gradient for depth (brand colours). */}
+              <defs>
+                <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#3C6EA0" stopOpacity={0.22} />
+                  <stop offset="100%" stopColor="#1B3A5C" stopOpacity={0.4} />
+                </linearGradient>
+              </defs>
+
               {/* The wall */}
               <rect
                 x={x0}
                 y={y0}
                 width={rw}
                 height={rh}
-                className="fill-brand-primary/10 stroke-brand-primary"
+                fill={`url(#${gradId})`}
+                className="stroke-brand-primary"
                 strokeWidth={1.5}
               />
+
+              {/* Faint vertical lines inside, suggesting a panelled wall surface. */}
+              {[0.25, 0.5, 0.75].map((f) => (
+                <line
+                  key={f}
+                  x1={x0 + rw * f}
+                  y1={y0}
+                  x2={x0 + rw * f}
+                  y2={y0 + rh}
+                  stroke="#2F5D8C"
+                  strokeOpacity={0.12}
+                  strokeWidth={1}
+                />
+              ))}
 
               {/* Width dimension line + ticks, above the wall */}
               <g className="stroke-brand-muted" strokeWidth={1}>
