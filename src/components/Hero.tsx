@@ -87,6 +87,24 @@ export default function Hero({
         {/* No fade-in here: the heading is the phone LCP element, and animating it from
             opacity 0 delayed LCP by the length of the animation. */}
         <div>
+          {(contactPhone || hasSocials) && (
+            <div className="mb-7 flex flex-col gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-center sm:gap-6">
+              {telHref && (
+                <a href={telHref} className="group inline-flex items-center gap-3 text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 transition-colors group-hover:bg-white/20">
+                    <Phone size={18} className="text-brand-gold" aria-hidden="true" />
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block text-xs uppercase tracking-wider text-white/60">
+                      {contactName ? `Contact ${contactName}` : 'Call us'}
+                    </span>
+                    <span className="block text-base font-semibold">{contactPhone}</span>
+                  </span>
+                </a>
+              )}
+              <SocialIcons settings={settings} />
+            </div>
+          )}
           <span className="eyebrow mb-5" style={{ color: '#E9C75A' }}>
             Interior Deco Supply
           </span>
@@ -119,25 +137,6 @@ export default function Hero({
               </Link>
             )}
           </div>
-
-          {(contactPhone || hasSocials) && (
-            <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:gap-6">
-              {telHref && (
-                <a href={telHref} className="group inline-flex items-center gap-3 text-white">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 transition-colors group-hover:bg-white/20">
-                    <Phone size={18} className="text-brand-gold" aria-hidden="true" />
-                  </span>
-                  <span className="leading-tight">
-                    <span className="block text-xs uppercase tracking-wider text-white/60">
-                      {contactName ? `Contact ${contactName}` : 'Call us'}
-                    </span>
-                    <span className="block text-base font-semibold">{contactPhone}</span>
-                  </span>
-                </a>
-              )}
-              <SocialIcons settings={settings} />
-            </div>
-          )}
         </div>
       </div>
 
