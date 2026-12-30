@@ -7,6 +7,7 @@ import Image from 'next/image';
 import JsonLd from '@/components/JsonLd';
 import ArticleCard from '@/components/ArticleCard';
 import ReadingProgress from '@/components/ReadingProgress';
+import ShopCta from '@/components/ShopCta';
 
 export const revalidate = 60;
 
@@ -111,9 +112,11 @@ export default async function ArticlePage({ params }: { params: { slug: string }
       )}
 
       <div
-        className="prose-article mx-auto max-w-3xl px-5 py-12"
+        className="prose-article mx-auto max-w-3xl px-5 pb-10 pt-12"
         dangerouslySetInnerHTML={{ __html: article.content_html }}
       />
+
+      <ShopCta className="pb-16" />
 
       {related.length > 0 && (
         <section className="border-t border-brand-ink/8 bg-brand-bg py-16">

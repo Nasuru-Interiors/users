@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronDown, Phone } from 'lucide-react';
+import { ChevronDown, Phone, ShoppingBag } from 'lucide-react';
 import type { HeroSettings, SiteSettings } from '@/lib/types';
 import GoogleRating from '@/components/GoogleRating';
 import SearchForm from '@/components/SearchForm';
@@ -132,6 +132,9 @@ export default function Hero({
                 {hero.cta_label}
               </Link>
             )}
+            <Link href="/shop" className="btn-outline px-8 py-3.5">
+              <ShoppingBag size={18} aria-hidden="true" /> Shop Products
+            </Link>
             {hero.secondary_cta_label && (
               <Link href={hero.secondary_cta_href || '/articles'} className="btn-outline px-8 py-3.5">
                 {hero.secondary_cta_label}

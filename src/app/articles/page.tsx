@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ShoppingBag } from 'lucide-react';
 import { getArticles, getCategories, getSiteSettings } from '@/lib/api';
 import ArticleCard from '@/components/ArticleCard';
 import JsonLd from '@/components/JsonLd';
@@ -63,6 +64,11 @@ export default async function ArticlesPage({
           <p className="mt-4 text-white/80">
             Expert ideas on curtains, wallpapers, wall panels, flooring, lighting and decor styling.
           </p>
+          <div className="mt-7 flex justify-center">
+            <Link href="/shop" className="btn-gold">
+              <ShoppingBag size={18} aria-hidden="true" /> Shop Our Products
+            </Link>
+          </div>
         </div>
       </section>
 
