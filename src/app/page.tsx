@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ShieldCheck, Truck, Award, PhoneCall, LayoutGrid, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import { ShieldCheck, Truck, Award, PhoneCall, LayoutGrid, Sparkles, ArrowRight } from 'lucide-react';
 import { getAbout, getArticles, getCarousel, getHero, getProducts, getSiteSettings } from '@/lib/api';
 import Hero from '@/components/Hero';
 import Carousel from '@/components/Carousel';
@@ -57,14 +58,21 @@ const PRICE_GUIDES = [
 ];
 
 export default async function HomePage() {
-  const [hero, settings, carousel, latest, about, products] = await Promise.all([
+  const [hero, settings, carousel, latest, featured, about, products] = await Promise.all([
     getHero(),
     getSiteSettings(),
     getCarousel(),
-    getArticles(1, 6),
+    getArticles(1, 7),
+    getArticles(1, 1, true),
     getAbout(),
     getProducts(),
   ]);
+
+  const featuredArticle = featured.items[0] ?? null;
+  // Show the 6 newest, but never repeat the featured guide in the grid below.
+  const latestArticles = latest.items
+    .filter((a) => a.id !== featuredArticle?.id)
+    .slice(0, 6);
 
   return (
     <>
@@ -83,8 +91,48 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Featured guide */}
+      {featuredArticle && (
+        <section className="bg-white py-20">
+          <div className="mx-auto max-w-content px-5">
+            <span className="eyebrow">Featured Guide</span>
+            <article className="group relative mt-6 grid overflow-hidden rounded-2xl border border-brand-ink/8 bg-brand-bg shadow-soft transition-all duration-300 hover:shadow-card md:grid-cols-2">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-primary/8 md:aspect-auto md:min-h-[340px]">
+                {featuredArticle.cover_image_url && (
+                  <Image
+                    src={featuredArticle.cover_image_url}
+                    alt={featuredArticle.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                )}
+              </div>
+              <div className="flex flex-col justify-center gap-4 p-8 sm:p-10">
+                <div className="flex items-center gap-2 text-xs font-medium text-brand-muted">
+                  <span>{featuredArticle.reading_minutes} min read</span>
+                </div>
+                <h2 className="font-serif text-2xl font-semibold leading-snug text-brand-ink transition-colors group-hover:text-brand-primary sm:text-3xl">
+                  <Link href={`/articles/${featuredArticle.slug}`} className="after:absolute after:inset-0 after:z-10">
+                    {featuredArticle.title}
+                  </Link>
+                </h2>
+                {featuredArticle.excerpt && (
+                  <p className="line-clamp-4 leading-relaxed text-brand-muted">{featuredArticle.excerpt}</p>
+                )}
+                <span aria-hidden="true" className="mt-1 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-brand-primary">
+                  Read the guide
+                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand-gold transition-transform duration-300 group-hover:scale-x-100" />
+            </article>
+          </div>
+        </section>
+      )}
+
       {/* Latest articles */}
-      {latest.items.length > 0 && (
+      {latestArticles.length > 0 && (
         <section className="bg-brand-bg py-20">
           <div className="mx-auto max-w-content px-5">
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -100,7 +148,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-              {latest.items.map((a, i) => (
+              {latestArticles.map((a, i) => (
                 <Reveal key={a.id} delay={(i % 3) * 90}>
                   <ArticleCard article={a} />
                 </Reveal>
