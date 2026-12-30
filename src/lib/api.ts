@@ -37,6 +37,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   whatsapp: '',
   whatsapp_greeting:
     'Welcome to Nasuru Interiors. How can we help with your interior decor today?',
+  contact_name: '',
+  contact_phone: '',
   email: '',
   address: '',
   city: '',

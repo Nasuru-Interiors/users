@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Phone } from 'lucide-react';
 import type { HeroSettings, SiteSettings } from '@/lib/types';
 import GoogleRating from '@/components/GoogleRating';
 import SearchForm from '@/components/SearchForm';
 import QuickCalculator from '@/components/QuickCalculator';
+import SocialIcons from '@/components/SocialIcons';
 import type { Product } from '@/lib/products';
 
 /**
@@ -23,6 +24,19 @@ export default function Hero({
 }) {
   const useImage = hero.background_type === 'image' && !!hero.image_url;
   const fallbackColor = hero.background_color || settings.default_hero_color || '#2F5D8C';
+
+  // Contact person + socials: all admin-set (site_settings). The hero contact
+  // line uses the contact phone, falling back to the business phone.
+  const contactName = (settings.contact_name || '').trim();
+  const contactPhone = (settings.contact_phone || settings.phone || '').trim();
+  const telHref = contactPhone ? `tel:${contactPhone.replace(/\s+/g, '')}` : null;
+  const hasSocials = Boolean(
+    settings.whatsapp ||
+      settings.facebook_url ||
+      settings.instagram_url ||
+      settings.youtube_url ||
+      settings.tiktok_url,
+  );
 
   return (
     <section
@@ -105,6 +119,25 @@ export default function Hero({
               </Link>
             )}
           </div>
+
+          {(contactPhone || hasSocials) && (
+            <div className="mt-8 flex flex-col gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:gap-6">
+              {telHref && (
+                <a href={telHref} className="group inline-flex items-center gap-3 text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 transition-colors group-hover:bg-white/20">
+                    <Phone size={18} className="text-brand-gold" aria-hidden="true" />
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block text-xs uppercase tracking-wider text-white/60">
+                      {contactName ? `Contact ${contactName}` : 'Call us'}
+                    </span>
+                    <span className="block text-base font-semibold">{contactPhone}</span>
+                  </span>
+                </a>
+              )}
+              <SocialIcons settings={settings} />
+            </div>
+          )}
         </div>
       </div>
 

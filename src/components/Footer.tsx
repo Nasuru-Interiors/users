@@ -3,20 +3,13 @@ import type { SiteSettings } from '@/lib/types';
 import { formatAddress, formatBusinessName } from '@/lib/format';
 import { OPENING_HOURS } from '@/lib/google';
 import GoogleRating from '@/components/GoogleRating';
+import SocialIcons from '@/components/SocialIcons';
 
 export default function Footer({ settings }: { settings?: Partial<SiteSettings> | null }) {
   const s = settings || {};
   const businessName = (s.business_name || 'Nasuru Interiors').trim();
   const { first: firstPart, second: secondPart } = formatBusinessName(businessName);
   const displayAddress = formatAddress(s);
-
-  // Social links filtering with safe type guard
-  const socials = [
-    { label: 'Facebook', url: s.facebook_url },
-    { label: 'Instagram', url: s.instagram_url },
-    { label: 'YouTube', url: s.youtube_url },
-    { label: 'TikTok', url: s.tiktok_url },
-  ].filter((item): item is { label: string; url: string } => Boolean(item.url && item.url.trim()));
 
   // Copyright text calculation with dynamic placeholders
   const year = String(new Date().getFullYear());
@@ -78,21 +71,7 @@ export default function Footer({ settings }: { settings?: Partial<SiteSettings> 
               </li>
             )}
           </ul>
-          {socials.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              {socials.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/75 transition-colors hover:text-brand-gold"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          )}
+          <SocialIcons settings={s} size={36} className="mt-5" />
         </div>
       </div>
 
