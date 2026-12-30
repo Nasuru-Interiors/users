@@ -78,9 +78,10 @@ export default function Hero({
       )}
 
       <div className="relative z-10 mx-auto grid w-full max-w-content gap-10 px-5 pb-14 pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14 lg:py-28">
-        {/* Quick calculator: first thing on phones, right-hand column on desktop. It comes first
-            in the page so phone users (and keyboard/screen-reader users) reach it straight away. */}
-        <div className="lg:order-last">
+        {/* Quick calculator: right-hand column on desktop, below the hero text on phones and
+            tablets. It stays first in the DOM so keyboard/screen-reader users still reach it
+            early; order-last only moves it visually. */}
+        <div className="order-last">
           <QuickCalculator whatsapp={settings.whatsapp} products={products} />
         </div>
 
