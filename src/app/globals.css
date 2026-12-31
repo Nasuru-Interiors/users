@@ -14,6 +14,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* Never allow sideways scrolling: a stray few-px overflow (e.g. a fixed widget's
+     animated pulse ring extending past the right edge) otherwise lets the whole page
+     be swiped left on mobile, revealing an empty gap. `clip` stops the scroll without
+     creating a scroll container, so position:sticky keeps working; `hidden` is the
+     fallback for browsers without clip. Vertical scroll is unaffected. */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -22,6 +29,9 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @layer components {
