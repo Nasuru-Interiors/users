@@ -32,6 +32,7 @@ const FEATURES = [
 
 const CATEGORIES = [
   { title: 'Wall Panels', text: 'WPC, PVC and fluted panels for feature walls, TV backdrops and lobbies.' },
+  { title: 'Lux Board', text: 'High-gloss marble-look wall boards for feature walls, TV backdrops and wardrobe fronts.' },
   { title: 'Acoustic Panels', text: 'Sound-softening panels that reduce echo in offices, studios and homes.' },
   { title: 'Flooring', text: 'SPC, WPC and vinyl flooring in wood, stone and concrete looks.' },
   { title: 'Outdoor Decor', text: 'Decking, fence panels and cladding built for patios, balconies and gardens.' },
