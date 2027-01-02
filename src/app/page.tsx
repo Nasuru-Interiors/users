@@ -57,21 +57,42 @@ const PRICE_GUIDES = [
   { label: 'PU stone panel prices', slug: 'price-of-pu-stone-wall-panels-in-nigeria-lagos-2026' },
 ];
 
+// Price guides pinned to the homepage, in display order. Shown as cards in their own
+// section so buyers land on current Lagos prices no matter how new the article is.
+const PINNED_PRICE_SLUGS = [
+  'price-of-marble-sheets-in-nigeria-lagos-2026',
+  'price-of-pu-stone-wall-panels-in-nigeria-lagos-2026',
+  'price-of-fluted-wall-panels-in-nigeria-lagos-2026',
+  'price-of-lux-board-in-nigeria-lagos-2026',
+  'price-of-acrylic-marble-board-in-nigeria-lagos-2026',
+  'price-of-marble-stickers-in-nigeria-lagos-2026',
+  'price-of-self-adhesive-marble-stickers-in-nigeria-lagos-2026',
+  'pvc-wall-panel-price-in-nigeria-what-shapes-your-project-quote',
+];
+
 export default async function HomePage() {
-  const [hero, settings, carousel, latest, featured, about, products] = await Promise.all([
+  const [hero, settings, carousel, allArticles, featured, about, products] = await Promise.all([
     getHero(),
     getSiteSettings(),
     getCarousel(),
-    getArticles(1, 7),
+    getArticles(1, 100),
     getArticles(1, 1, true),
     getAbout(),
     getProducts(),
   ]);
 
   const featuredArticle = featured.items[0] ?? null;
-  // Show the 6 newest, but never repeat the featured guide in the grid below.
-  const latestArticles = latest.items
-    .filter((a) => a.id !== featuredArticle?.id)
+
+  // Price guides pinned as cards, in the order defined above (skip any not yet published).
+  const bySlug = new Map(allArticles.items.map((a) => [a.slug, a]));
+  const pinnedGuides = PINNED_PRICE_SLUGS
+    .map((slug) => bySlug.get(slug))
+    .filter((a): a is (typeof allArticles.items)[number] => Boolean(a) && a!.id !== featuredArticle?.id);
+  const pinnedIds = new Set(pinnedGuides.map((a) => a.id));
+
+  // Show the 6 newest, but never repeat the featured guide or a pinned price guide below.
+  const latestArticles = allArticles.items
+    .filter((a) => a.id !== featuredArticle?.id && !pinnedIds.has(a.id))
     .slice(0, 6);
 
   return (
@@ -90,6 +111,36 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Pinned price guides */}
+      {pinnedGuides.length > 0 && (
+        <section className="bg-white py-20">
+          <div className="mx-auto max-w-content px-5">
+            <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="eyebrow">Lagos Prices</span>
+                <h2 className="mt-3 font-serif text-3xl font-semibold text-brand-ink sm:text-4xl">
+                  2026 Price Guides
+                </h2>
+                <p className="mt-2 max-w-2xl text-brand-muted">
+                  Current Lagos prices for our most-asked finishes, with coverage and how much you
+                  need for a typical wall.
+                </p>
+              </div>
+              <Link href="/articles" className="btn-ghost">
+                View all articles
+              </Link>
+            </Reveal>
+            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {pinnedGuides.map((a, i) => (
+                <Reveal key={a.id} delay={(i % 3) * 90}>
+                  <ArticleCard article={a} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Featured guide */}
       {featuredArticle && (
